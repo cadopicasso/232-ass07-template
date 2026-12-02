@@ -121,5 +121,5 @@ void test_insertionSort_empty_and_single(void)
     shapes.addShape(new Circle(1));
     shapes.insertionSort();
     TEST_ASSERT_TRUE_MESSAGE(shapes.length()==1, "test_insertionSort_empty_and_single FAIL 2");
-    TEST_ASSERT_TRUE_MESSAGE(shapes.nameAt(0)=="Circle", "test_insertionSort_empty_and_single FAIL 3");
+    TEST_ASSERT_TRUE_MESSAGE(shapes.nameAt(0)=="Circle", "test_insertionSort_empty_and_single FAIL 3 ");
 }
