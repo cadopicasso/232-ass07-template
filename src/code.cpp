@@ -182,7 +182,7 @@ std::optional<std::string> ShapeList::nameAt(int index) const
 void ShapeList::insertionSort()
 {
     bool sorted=false;
-
+    
     int size=length();
     if (size<2){
         return;
@@ -205,6 +205,12 @@ void ShapeList::insertionSort()
 /// True if no shape is smaller than the one before it.
 bool ShapeList::isSorted() const
 {
-    // TODO: implement
-    return false;
+    for (size_t i = 0; i < length()-1; i++)
+    {
+        if (areaAt(i)>areaAt(i+1)){
+            return false;
+        }
+    }
+    
+    return true;
 }
