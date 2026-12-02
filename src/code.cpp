@@ -122,7 +122,9 @@ bool ShapeList::removeFirst()
         return false;
     }
     
+    delete (*std::next(data.begin()));
     data.pop_front();
+
     return true;
 }
 

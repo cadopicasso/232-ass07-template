@@ -115,14 +115,6 @@ void test_insertionSort_orders_by_area(void)
 /// Then add ONE shape and sort again: length() is 1 and nameAt(0) is unchanged.
 void test_insertionSort_empty_and_single(void)
 {
-    
-    ShapeList s2=ShapeList();
-    s2.addShape(new Square(1));
-    s2.addShape(new Square(2));
-    s2.addShape(new Rectangle(2,2));
-    s2.addShape(new Square(3));
-    s2.printList();
-    
     ShapeList shapes=ShapeList();
     shapes.insertionSort();
     TEST_ASSERT_TRUE_MESSAGE(true, "test_insertionSort_empty_and_single FAIL 1"); //cannot fail, looks for segmentation fault
