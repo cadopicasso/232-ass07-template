@@ -123,7 +123,7 @@ bool ShapeList::removeFirst()
     }
     
     data.pop_front();
-    return 0;
+    return true;
 }
 
 /// Number of shapes in the list.
