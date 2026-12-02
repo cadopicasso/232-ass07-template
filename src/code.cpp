@@ -194,8 +194,8 @@ void ShapeList::insertionSort()
         index=0;
         sorted=true;
         while (index<size-1){
-            if ((*std::next(data.begin(), index))->area()>(*std::next(data.begin(), index+1))->area()){
-                data.splice(data.begin(), data, next(data.begin(), index+1));
+            if ((*std::next(data.begin(), size-index-1))->area()<(*std::next(data.begin(), size-index-2))->area()){
+                data.splice(data.begin(), data, next(data.begin(), size-index-1));
                 sorted=false;
             }
             index++;
