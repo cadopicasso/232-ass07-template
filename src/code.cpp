@@ -181,31 +181,25 @@ std::optional<std::string> ShapeList::nameAt(int index) const
 /// then move the element there with data.splice(...).
 void ShapeList::insertionSort()
 {
+    bool sorted=false;
 
-    list<Shape*> sorted;
-    list<Shape*> unsorted;
-
-    for(auto s : data){
-        unsorted.push_back(s);
+    int size=length();
+    if (size<2){
+        return;
     }
-
-    Shape* checkShape;
-    sorted.push_back(data.front());
-    for (size_t i = 0; i < unsorted.size(); i++)
-    {
-        checkShape=unsorted.front();
-        for (size_t i = 0; i < sorted.size(); i++)
-        {
-            if(*next(sorted.begin(),i)<checkShape){
-                sorted.emplace(next(sorted.begin(),i), checkShape);
+    int index=0;
+    while (!sorted){
+        index=0;
+        sorted=true;
+        while (index<size-1){
+            if ((*std::next(data.begin(), index))->area()>(*std::next(data.begin(), index+1))->area()){
+                data.splice(data.begin(), data, next(data.begin(), index+1));
+                sorted=false;
             }
+            index++;
         }
         
     }
-    for(auto s: sorted){
-        cout<<s->area()<<endl;
-    }
-    
 }
 
 /// True if no shape is smaller than the one before it.

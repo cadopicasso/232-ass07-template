@@ -105,12 +105,21 @@ void test_insertionSort_orders_by_area(void)
     shapes.addShape(new Square(2));
 
     shapes.insertionSort();
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    //shapes.printList();
+    TEST_ASSERT_TRUE_MESSAGE(shapes.nameAt(0)=="Circle", "test_insertionSort_orders_by_area FAIL 1");
+    TEST_ASSERT_TRUE_MESSAGE(shapes.nameAt(1)=="Square", "test_insertionSort_orders_by_area FAIL 2");
+    TEST_ASSERT_TRUE_MESSAGE(shapes.nameAt(2)=="Rectangle", "test_insertionSort_orders_by_area FAIL 3");
 }
 
 /// Call insertionSort() on an EMPTY list: no crash, length() is 0.
 /// Then add ONE shape and sort again: length() is 1 and nameAt(0) is unchanged.
 void test_insertionSort_empty_and_single(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    ShapeList shapes=ShapeList();
+    shapes.insertionSort();
+    TEST_ASSERT_TRUE_MESSAGE(true, "test_insertionSort_empty_and_single FAIL 1"); //cannot fail, looks for segmentation fault
+    shapes.addShape(new Circle(1));
+    shapes.insertionSort();
+    TEST_ASSERT_TRUE_MESSAGE(shapes.length()==1, "test_insertionSort_empty_and_single FAIL 2");
+    TEST_ASSERT_TRUE_MESSAGE(shapes.nameAt(0)=="Circle", "test_insertionSort_empty_and_single FAIL 3");
 }
