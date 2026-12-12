@@ -207,6 +207,9 @@ void ShapeList::insertionSort()
 /// True if no shape is smaller than the one before it.
 bool ShapeList::isSorted() const
 {
+    if (length()==0){
+        return true;
+    }
     for (size_t i = 0; i < length()-1; i++)
     {
         if (areaAt(i)>areaAt(i+1)){
