@@ -149,7 +149,8 @@ double ShapeList::totalArea() const
 int ShapeList::printList() const
 {
     for (auto s: data){
-        printf("%s %f\n",s->name().c_str(),s->area());
+        cout<<s->name() << " " << s->area() << std::endl;
+        //printf("%s %f\n",s->name().c_str(),s->area());
     }
     return data.size();
 }
